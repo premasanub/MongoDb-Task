@@ -1,0 +1,415 @@
+1.Find all the topics and tasks which are thought in the month of October
+query for topics:
+db.topics.find({
+  date:{
+    $gte:ISODate("2020-10-01"),
+  $lte:ISODate("2020-10-31")
+  }
+})
+
+output:
+[
+  {
+    _id: ObjectId('6971c2644b8a41d7dd40d0a4'),
+    tittle: 'introduction & basic concept,HTMLs',
+    date: ISODate('2020-10-15T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6971c2644b8a41d7dd40d0a5'),
+    tittle: 'javascript,ES6',
+    date: ISODate('2020-10-16T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6971c2644b8a41d7dd40d0a6'),
+    tittle: 'DOM',
+    date: ISODate('2020-10-17T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6971c2644b8a41d7dd40d0a7'),
+    tittle: 'Tailwind CSS',
+    date: ISODate('2020-10-18T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6971c2644b8a41d7dd40d0a8'),
+    tittle: 'React & Arraymethods',
+    date: ISODate('2020-10-19T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6971c2644b8a41d7dd40d0a9'),
+    tittle: 'React Hooks',
+    date: ISODate('2020-10-20T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6971c2644b8a41d7dd40d0aa'),
+    tittle: 'React router',
+    date: ISODate('2020-10-21T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6971c2644b8a41d7dd40d0ab'),
+    tittle: 'HTTP methods',
+    date: ISODate('2020-10-22T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6971c2644b8a41d7dd40d0ac'),
+    tittle: 'State management',
+    date: ISODate('2020-10-23T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6971c2644b8a41d7dd40d0ad'),
+    tittle: 'myaql',
+    date: ISODate('2020-10-24T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6971c2644b8a41d7dd40d0ae'),
+    tittle: 'mongodb',
+    date: ISODate('2020-10-25T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6971c2644b8a41d7dd40d0af'),
+    tittle: 'Nodejs basic',
+    date: ISODate('2020-10-26T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6971c2644b8a41d7dd40d0b0'),
+    tittle: 'Express & Middleware',
+    date: ISODate('2020-10-27T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6971c2644b8a41d7dd40d0b1'),
+    tittle: 'API & Postman',
+    date: ISODate('2020-10-28T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6971c2644b8a41d7dd40d0b2'),
+    tittle: 'MVC',
+    date: ISODate('2020-10-29T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6971c2644b8a41d7dd40d0b3'),
+    tittle: 'JWT & Dotenv',
+    date: ISODate('2020-10-30T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6971c2644b8a41d7dd40d0b4'),
+    tittle: 'recap',
+    date: ISODate('2020-10-31T00:00:00.000Z')
+  }
+]
+
+query for tasks:
+db.tasks.find({
+  duedate:{
+    $gte:ISODate("2020-10-15"),
+    $lte:ISODate("2020-10-31")
+  }
+},
+  {
+    _id:0,
+    task:1,
+    duedate:1
+  }
+)
+
+output:
+  [
+    {
+    task: 'javascript methods task',
+    duedate: ISODate('2020-10-18T00:00:00.000Z')
+  },
+  { task: 'DOM task', duedate: ISODate('2020-10-20T00:00:00.000Z') },
+  {
+    task: 'React arraymethods task',
+    duedate: ISODate('2020-10-23T00:00:00.000Z')
+  },
+  {
+    task: 'React HTTP Method task',
+    duedate: ISODate('2020-10-25T00:00:00.000Z')
+  },
+  {
+    task: 'React full project',
+    duedate: ISODate('2020-10-27T00:00:00.000Z')
+  },
+  {
+    task: 'mongodb task',
+    duedate: ISODate('2020-10-29T00:00:00.000Z')
+  },
+  { task: 'Nodejs task', duedate: ISODate('2020-10-31T00:00:00.000Z') }
+]
+----------------------------------------------------------------------------------------
+2.Find all the company drives which appeared between 15 oct-2020 and 31-oct-2020
+
+query:
+db.company.find({
+ date:{
+   $gte:ISODate("2020-10-15"),
+   $lte:ISODate("2020-10-31")
+ } 
+},
+  {
+     _id:0,
+     attended_person:0
+  }           
+      )
+
+ output:
+ [
+  { name: 'google', date: ISODate('2020-10-19T00:00:00.000Z') },
+  { name: 'zoho', date: ISODate('2020-10-25T00:00:00.000Z') },
+  { name: 'Amozon', date: ISODate('2020-10-28T00:00:00.000Z') },
+  { name: 'Flipkart', date: ISODate('2020-10-31T00:00:00.000Z') }
+]     
+
+---------------------------------------------------------------------------------------
+3.Find all the company drives and students who are appeared for the placement.
+
+query:
+db.company.aggregate([
+  {
+    $lookup:{
+  from:"users",
+  localField:"attended_person",
+  foreignField:"_id",
+  as:"attended_person"
+}},
+  {
+    $unwind:"$attended_person"
+  },
+  {
+    $group:{
+      _id:"$_id",
+     company_name:{$first: "$name"},
+      date:{$first:"$date"},
+      attended_person:{$push:"$attended_person.name"}
+    }
+  },
+  {
+    $project:{
+      _id:0,
+      date:1,
+      company_name:1,
+        attended_person:1
+      
+    }
+  }
+])
+
+output:
+[
+  {
+    company_name: 'Amozon',
+    date: ISODate('2020-10-28T00:00:00.000Z'),
+    attended_person: [ 'prema', 'sara', 'john', 'sara' ]
+  },
+  {
+    company_name: 'google',
+    date: ISODate('2020-10-19T00:00:00.000Z'),
+    attended_person: [ 'prema', 'sara', 'john' ]
+  },
+  {
+    company_name: 'zoho',
+    date: ISODate('2020-10-25T00:00:00.000Z'),
+    attended_person: [ 'prema', 'sara', 'john', 'sara' ]
+  },
+  {
+    company_name: 'Flipkart',
+    date: ISODate('2020-10-31T00:00:00.000Z'),
+    attended_person: [ 'prema', 'sara', 'john', 'sara' ]
+  }
+]
+
+---------------------------------------------------------------------------------------------------------------------------------------------
+4.Find the number of problems solved by the user in codekata
+query:
+   db.codekata.aggregate([
+  {
+    $group:{
+      _id:"$user_id",
+      totalSolved:{$sum:"$solved"}
+    }
+  },
+  {
+    $lookup:{
+      from:"users",
+      localField:"_id",
+      foreignField:"_id",
+      as:"user"
+    }
+  },
+  {
+    $unwind:"$user"
+  },
+  {
+    $project:{
+      _id:0,
+      user_name:"$user.name",
+      totalSolved:1
+    }
+  }
+])
+
+output:-
+[
+  { totalSolved: 164, user_name: 'sanub' },
+  { totalSolved: 136, user_name: 'sara' },
+  { totalSolved: 200, user_name: 'prema' },
+  { totalSolved: 190, user_name: 'john' }
+]
+
+----------------------------------------------------------------------------------------------
+5.Find all the mentors with who has the mentee's count more than 15
+
+query:
+
+db.users.aggregate([
+  {
+    $group:{
+      _id:"$mentor",
+      userCount:{$sum:1}
+    }
+  },
+  {
+    $match:{userCount:{$gte:15}}
+  },
+ {
+    $lookup:{
+      from:"mentors",
+      localField:"_id",
+      foreignField:"_id",
+      as:"mentordetail"
+    }},
+  {$unwind:"$mentordetail"},
+  {
+    $project:{
+      _id:0,
+      mentorName:"$mentordetail.name",
+      mentorEmail:"$mentordetail.email",
+      userCount:1
+    }
+  }
+ 
+])
+
+output:
+{
+  userCount: 34,
+  mentorName: 'rupan',
+  mentorEmail: 'rupan@gmail.com'
+}
+-------------------------------------------------------------------------------------
+
+6.Find the number of users who are absent and task is not submitted  between 15 oct-2020 and 31-oct-2020
+query:
+db.attendance.aggregate([
+
+  // 1️. Filter attendance by date range
+  {
+    $match: {
+      date: { $gte: ISODate("2020-10-15"), $lte: ISODate("2020-10-31") }
+    }
+  },
+
+  // 2️. Group unique absent users
+  {
+    $group: {
+      _id: null,
+      absentUsers: { 
+        $addToSet: { 
+          $cond: [{ $eq: ["$status", "absent"] }, "$user_id", "$$REMOVE"] 
+        } 
+      }
+    }
+  },
+
+  // 3️. Lookup tasks in the same date range
+  {
+    $lookup: {
+      from: "tasks",
+      let: { users: "$absentUsers" },
+      pipeline: [
+        {
+          $match: {
+            duedate: { $gte: ISODate("2020-10-15"), $lte: ISODate("2020-10-31") }
+          }
+        },
+        { $unwind: "$submitted_by" },
+        {
+          $group: {
+            _id: null,
+            submittedUsers: { $addToSet: "$submitted_by" }
+          }
+        }
+      ],
+      as: "taskData"
+    }
+  },
+
+  // 4. task not submitted users
+  {
+    $project: {
+      absentUsersCount: { $size: "$absentUsers" },
+      notSubmittedUsers: {
+        $setDifference: [
+          "$absentUsers", 
+          { $ifNull: [{ $arrayElemAt: ["$taskData.submittedUsers", 0] }, []] }
+        ]
+      }
+    }
+  },
+
+  // 5️. Count task not submitted
+  {
+    $project: {
+      absentUsersCount: 1,
+      notSubmittedTaskCount: { $size: "$notSubmittedUsers" }
+    }
+  }
+
+])
+
+output:
+{
+  _id: null,
+  absentUsersCount: 2,
+  notSubmittedTaskCount: 1
+}
+
+     ------------------
+     separate query:
+     finding absentees from date 2020-10-15 to 2020-10-31
+     query:
+     db.attendance.aggregate([
+  {
+    
+     /* absentiest count */
+      
+        
+          $match:{
+            status:"absent",
+            date:{
+              $gte:ISODate("2020-10-15"),
+              $lte:ISODate("2020-10-31")
+            }
+          }
+        },
+        {
+          $group:{
+            _id:null,
+            absentiestCount:{$addToSet:"$user_id"}
+          }
+        },
+          {
+          
+            $project:{
+            count:{$size:"$absentiestCount"}
+          }
+        }
+          
+        ])
+output:
+{
+  _id: null,
+  count: 2
+}
+
+
+-------------------------------------------------------------------------------------------------------------------------------------

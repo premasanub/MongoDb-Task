@@ -1,0 +1,389 @@
+//query for creating database in mongoDB:
+show dbs
+
+admin     40.00 KiB
+config    72.00 KiB
+local     72.00 KiB
+mydb      40.00 KiB
+zenclass  40.00 KiB
+
+use zenclass
+
+
+----------------------------------------------
+//query for creating collection
+query:db.collectionname.insertOne({" "});
+query: db.collectionname.insertmany([{},{},{}]);
+
+1.users collection
+
+//query//
+db.users.insertMany([
+  {name:"prema",email:"prema@gmail.com",contactnumber:9876402547,mentor:ObjectId('696cf26ad6b198ac101e2621'),course:"mern stack"},
+  {name:"sara",email:"sara@gmail.com",contactnumber:8725496715,mentor:ObjectId('696cf26ad6b198ac101e2621'),course:"mernstack"}
+]);
+
+output:
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('696e24b55a407e0e8ddaf060'),
+    '1': ObjectId('696e24b55a407e0e8ddaf061')
+  }
+}
+
+//query//
+db.users.insertMany([
+  {name:"john",email:"john@gmail.com",contactnumber:9857937847,mentor:ObjectId('696cf26ad6b198ac101e2622'),course:"dotnet"},
+  {name:"sara",email:"sara@gmail.com",contactnumber:8725496715,mentor:ObjectId('696cf26ad6b198ac101e2622'),course:"dotnet"}
+]);
+
+output:
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('696e257a5a407e0e8ddaf062'),
+    '1': ObjectId('696e257a5a407e0e8ddaf063')
+  }
+}
+--------------------------------------------------------------------
+2.mentors collection
+
+query for show the collection whole data
+db.mentors.find()
+
+output:
+{
+  _id: ObjectId('696cf26ad6b198ac101e2621'),
+  name: 'rupan',
+  email: 'rupan@gmail.com'
+}
+
+{
+  _id: ObjectId('696cf26ad6b198ac101e2622'),
+  name: 'pukazh',
+  email: 'pukazhgmail.com'
+}
+
+---------------------------------------------------------------------------------
+3.attendance
+query:
+db.attendance.insertMany([
+  {user_id: ObjectId('696e24b55a407e0e8ddaf060'),
+  date: ISODate("2020-10-17"),
+  status: 'present'},
+  {user_id:ObjectId('696e24b55a407e0e8ddaf061'),
+  date: ISODate("2020-10-17") ,
+  status: 'present'},
+  {user_id:ObjectId('696e257a5a407e0e8ddaf062'),date:ISODate("2020-10-17"),status:"present"},
+  {user_id:ObjectId('697108520ecddac17edff98d'),date:ISODate("2020-10-17"),status:"present"},
+  {user_id:ObjectId('696e24b55a407e0e8ddaf060'),date:ISODate("2020-10-18"),status:"present"},
+   {user_id:ObjectId('696e24b55a407e0e8ddaf061'),date:ISODate("2020-10-18"),status:"present"},
+   {user_id:ObjectId('696e257a5a407e0e8ddaf062'),date:ISODate("2020-10-18"),status:"present"},
+   {user_id:ObjectId('697108520ecddac17edff98d'),date:ISODate("2020-10-18"),status:"present"},
+   {user_id:ObjectId('696e24b55a407e0e8ddaf060'),date:ISODate("2020-10-19"),status:"present"},
+   {user_id:ObjectId('696e24b55a407e0e8ddaf061'),date:ISODate("2020-10-19"),status:"present"},
+   {user_id:ObjectId('696e257a5a407e0e8ddaf062'),date:ISODate("2020-10-19"),status:"present"},
+   {user_id:ObjectId('697108520ecddac17edff98d'),date:ISODate("2020-10-19"),status:"present"},
+   {user_id:ObjectId('696e24b55a407e0e8ddaf060'),date:ISODate("2020-10-20"),status:"present"},
+   {user_id:ObjectId('696e24b55a407e0e8ddaf061'),date:ISODate("2020-10-20"),status:"present"},
+   {user_id:ObjectId('696e257a5a407e0e8ddaf062'),date:ISODate("2020-10-20"),status:"present"},
+   {user_id:ObjectId('697108520ecddac17edff98d'),date:ISODate("2020-10-20"),status:"absent"},
+   {user_id:ObjectId('696e24b55a407e0e8ddaf060'),date:ISODate("2020-10-21"),status:"present"},
+   {user_id:ObjectId('696e24b55a407e0e8ddaf061'),date:ISODate("2020-10-21"),status:"present"},
+   {user_id:ObjectId('696e257a5a407e0e8ddaf062'),date:ISODate("2020-10-21"),status:"present"},
+   {user_id:ObjectId('697108520ecddac17edff98d'),date:ISODate("2020-10-21"),status:"present"},
+   {user_id:ObjectId('696e24b55a407e0e8ddaf060'),date:ISODate("2020-10-22"),status:"present"},
+   {user_id:ObjectId('696e24b55a407e0e8ddaf061'),date:ISODate("2020-10-22"),status:"present"},
+   {user_id:ObjectId('696e257a5a407e0e8ddaf062'),date:ISODate("2020-10-22"),status:"present"},
+   {user_id:ObjectId('697108520ecddac17edff98d'),date:ISODate("2020-10-22"),status:"present"},
+   {user_id:ObjectId('696e24b55a407e0e8ddaf060'),date:ISODate("2020-10-23"),status:"present"},
+   {user_id:ObjectId('696e24b55a407e0e8ddaf061'),date:ISODate("2020-10-23"),status:"absent"},
+   {user_id:ObjectId('696e257a5a407e0e8ddaf062'),date:ISODate("2020-10-23"),status:"present"},
+   {user_id:ObjectId('697108520ecddac17edff98d'),date:ISODate("2020-10-23"),status:"present"},
+   {user_id:ObjectId('696e24b55a407e0e8ddaf060'),date:ISODate("2020-10-25"),status:"present"},
+   {user_id:ObjectId('696e24b55a407e0e8ddaf061'),date:ISODate("2020-10-25"),status:"present"},
+   {user_id:ObjectId('696e257a5a407e0e8ddaf062'),date:ISODate("2020-10-25"),status:"present"},
+   {user_id:ObjectId('697108520ecddac17edff98d'),date:ISODate("2020-10-25"),status:"present"},
+   {user_id:ObjectId('696e24b55a407e0e8ddaf060'),date:ISODate("2020-10-26"),status:"present"},
+   {user_id:ObjectId('696e24b55a407e0e8ddaf061'),date:ISODate("2020-10-26"),status:"present"},
+   {user_id:ObjectId('696e257a5a407e0e8ddaf062'),date:ISODate("2020-10-26"),status:"present"},
+   {user_id:ObjectId('697108520ecddac17edff98d'),date:ISODate("2020-10-26"),status:"present"},
+   {user_id:ObjectId('696e24b55a407e0e8ddaf060'),date:ISODate("2020-10-27"),status:"present"},
+   {user_id:ObjectId('696e24b55a407e0e8ddaf061'),date:ISODate("2020-10-27"),status:"present"},
+   {user_id:ObjectId('696e257a5a407e0e8ddaf062'),date:ISODate("2020-10-27"),status:"present"},
+   {user_id:ObjectId('697108520ecddac17edff98d'),date:ISODate("2020-10-27"),status:"present"},
+   {user_id:ObjectId('696e24b55a407e0e8ddaf060'),date:ISODate("2020-10-28"),status:"present"},
+   {user_id:ObjectId('696e24b55a407e0e8ddaf061'),date:ISODate("2020-10-28"),status:"present"},
+   {user_id:ObjectId('696e257a5a407e0e8ddaf062'),date:ISODate("2020-10-28"),status:"present"},
+   {user_id:ObjectId('697108520ecddac17edff98d'),date:ISODate("2020-10-28"),status:"present"},
+   {user_id:ObjectId('696e24b55a407e0e8ddaf060'),date:ISODate("2020-10-29"),status:"present"},
+   {user_id:ObjectId('696e24b55a407e0e8ddaf061'),date:ISODate("2020-10-29"),status:"absent"},
+   {user_id:ObjectId('696e257a5a407e0e8ddaf062'),date:ISODate("2020-10-29"),status:"present"},
+   {user_id:ObjectId('697108520ecddac17edff98d'),date:ISODate("2020-10-29"),status:"present"},
+   {user_id:ObjectId('696e24b55a407e0e8ddaf060'),date:ISODate("2020-10-30"),status:"present"},
+   {user_id:ObjectId('696e24b55a407e0e8ddaf061'),date:ISODate("2020-10-30"),status:"present"},
+   {user_id:ObjectId('696e257a5a407e0e8ddaf062'),date:ISODate("2020-10-30"),status:"present"},
+   {user_id:ObjectId('697108520ecddac17edff98d'),date:ISODate("2020-10-30"),status:"absent"},
+   {user_id:ObjectId('696e24b55a407e0e8ddaf060'),date:ISODate("2020-10-31"),status:"present"},
+   {user_id:ObjectId('696e24b55a407e0e8ddaf061'),date:ISODate("2020-10-31"),status:"present"},
+   {user_id:ObjectId('696e257a5a407e0e8ddaf062'),date:ISODate("2020-10-31"),status:"present"},
+   {user_id:ObjectId('697108520ecddac17edff98d'),date:ISODate("2020-10-31"),status:"present"},
+]);
+
+output:
+acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6971b9824b8a41d7dd40d04c'),
+    '1': ObjectId('6971b9824b8a41d7dd40d04d'),
+    '2': ObjectId('6971b9824b8a41d7dd40d04e'),
+    '3': ObjectId('6971b9824b8a41d7dd40d04f'),
+    '4': ObjectId('6971b9824b8a41d7dd40d050'),
+    '5': ObjectId('6971b9824b8a41d7dd40d051'),
+    '6': ObjectId('6971b9824b8a41d7dd40d052'),
+    '7': ObjectId('6971b9824b8a41d7dd40d053'),
+    '8': ObjectId('6971b9824b8a41d7dd40d054'),
+    '9': ObjectId('6971b9824b8a41d7dd40d055'),
+    '10': ObjectId('6971b9824b8a41d7dd40d056'),
+    '11': ObjectId('6971b9824b8a41d7dd40d057'),
+    '12': ObjectId('6971b9824b8a41d7dd40d058'),
+    '13': ObjectId('6971b9824b8a41d7dd40d059'),
+    '14': ObjectId('6971b9824b8a41d7dd40d05a'),
+    '15': ObjectId('6971b9824b8a41d7dd40d05b'),
+    '16': ObjectId('6971b9824b8a41d7dd40d05c'),
+    '17': ObjectId('6971b9824b8a41d7dd40d05d'),
+    '18': ObjectId('6971b9824b8a41d7dd40d05e'),
+    '19': ObjectId('6971b9824b8a41d7dd40d05f'),
+    '20': ObjectId('6971b9824b8a41d7dd40d060'),
+    '21': ObjectId('6971b9824b8a41d7dd40d061'),
+    '22': ObjectId('6971b9824b8a41d7dd40d062'),
+    '23': ObjectId('6971b9824b8a41d7dd40d063'),
+    '24': ObjectId('6971b9824b8a41d7dd40d064'),
+    '25': ObjectId('6971b9824b8a41d7dd40d065'),
+    '26': ObjectId('6971b9824b8a41d7dd40d066'),
+    '27': ObjectId('6971b9824b8a41d7dd40d067'),
+    '28': ObjectId('6971b9824b8a41d7dd40d068'),
+    '29': ObjectId('6971b9824b8a41d7dd40d069'),
+    '30': ObjectId('6971b9824b8a41d7dd40d06a'),
+    '31': ObjectId('6971b9824b8a41d7dd40d06b'),
+    '32': ObjectId('6971b9824b8a41d7dd40d06c'),
+    '33': ObjectId('6971b9824b8a41d7dd40d06d'),
+    '34': ObjectId('6971b9824b8a41d7dd40d06e'),
+    '35': ObjectId('6971b9824b8a41d7dd40d06f'),
+    '36': ObjectId('6971b9824b8a41d7dd40d070'),
+    '37': ObjectId('6971b9824b8a41d7dd40d071'),
+    '38': ObjectId('6971b9824b8a41d7dd40d072'),
+    '39': ObjectId('6971b9824b8a41d7dd40d073'),
+    '40': ObjectId('6971b9824b8a41d7dd40d074'),
+    '41': ObjectId('6971b9824b8a41d7dd40d075'),
+    '42': ObjectId('6971b9824b8a41d7dd40d076'),
+    '43': ObjectId('6971b9824b8a41d7dd40d077'),
+    '44': ObjectId('6971b9824b8a41d7dd40d078'),
+    '45': ObjectId('6971b9824b8a41d7dd40d079'),
+    '46': ObjectId('6971b9824b8a41d7dd40d07a'),
+    '47': ObjectId('6971b9824b8a41d7dd40d07b'),
+    '48': ObjectId('6971b9824b8a41d7dd40d07c'),
+    '49': ObjectId('6971b9824b8a41d7dd40d07d'),
+    '50': ObjectId('6971b9824b8a41d7dd40d07e'),
+    '51': ObjectId('6971b9824b8a41d7dd40d07f'),
+    '52': ObjectId('6971b9824b8a41d7dd40d080'),
+    '53': ObjectId('6971b9824b8a41d7dd40d081'),
+    '54': ObjectId('6971b9824b8a41d7dd40d082'),
+    '55': ObjectId('6971b9824b8a41d7dd40d083')
+  }
+---------------------------------------------------------------------
+4.topics collection
+query:
+db.topics.insertMany([
+  {tittle:"introduction & basic concept,HTMLs",date:ISODate("2020-10-15")},
+  {tittle:"javascript,ES6",date:ISODate("2020-10-16")},
+  {tittle:"DOM",date:ISODate("2020-10-17")},
+  {tittle:"Tailwind CSS",date:ISODate("2020-10-18")},
+  {tittle:"React & Arraymethods",date:ISODate("2020-10-19")},
+   {tittle:"React Hooks",date:ISODate("2020-10-20")},
+   {tittle:"React router",date:ISODate("2020-10-21")},
+   {tittle:"HTTP methods",date:ISODate("2020-10-22")},
+   {tittle:"State management",date:ISODate("2020-10-23")},
+   {tittle:"myaql",date:ISODate("2020-10-24")},
+   {tittle:"mongodb",date:ISODate("2020-10-25")},
+   {tittle:"Nodejs basic",date:ISODate("2020-10-26")},
+   {tittle:"Express & Middileware",date:ISODate("2020-10-27")},
+   {tittle:"API & Postman",date:ISODate("2020-10-28")},
+   {tittle:"MVC",date:ISODate("2020-10-29")},
+   {tittle:"JWT & Dotenv",date:ISODate("2020-10-30")},
+   {tittle:"recap",date:ISODate("2020-10-31")},
+]);
+
+output:
+db.topics.insertMany([
+  {tittle:"introduction & basic concept,HTMLs",date:ISODate("2020-10-15")},
+  {tittle:"javascript,ES6",date:ISODate("2020-10-16")},
+  {tittle:"DOM",date:ISODate("2020-10-17")},
+  {tittle:"Tailwind CSS",date:ISODate("2020-10-18")},
+  {tittle:"React & Arraymethods",date:ISODate("2020-10-19")},
+   {tittle:"React Hooks",date:ISODate("2020-10-20")},
+   {tittle:"React router",date:ISODate("2020-10-21")},
+   {tittle:"HTTP methods",date:ISODate("2020-10-22")},
+   {tittle:"State management",date:ISODate("2020-10-23")},
+   {tittle:"myaql",date:ISODate("2020-10-24")},
+   {tittle:"mongodb",date:ISODate("2020-10-25")},
+   {tittle:"Nodejs basic",date:ISODate("2020-10-26")},
+   {tittle:"Express & Middileware",date:ISODate("2020-10-27")},
+   {tittle:"API & Postman",date:ISODate("2020-10-28")},
+   {tittle:"MVC",date:ISODate("2020-10-29")},
+   {tittle:"JWT & Dotenv",date:ISODate("2020-10-30")},
+   {tittle:"recap",date:ISODate("2020-10-31")},
+]);
+
+------------------------------------------------------------------------------------
+5.company drive:
+quert:
+db.company.insertMany([
+  {
+    name:"Amozon",date:ISODate("2020-10-28"),attended_person:[
+    "ObjectId('696e24b55a407e0e8ddaf060')",
+    "ObjectId('696e24b55a407e0e8ddaf061')",
+    "ObjectId('696e257a5a407e0e8ddaf063')",
+      "ObjectId('696e257a5a407e0e8ddaf062')" ]
+  },
+   {name:"Flipkart",date:ISODate("2020-10-31"),attended_person:[
+    "ObjectId('696e24b55a407e0e8ddaf060')",
+    "ObjectId('696e24b55a407e0e8ddaf061')",
+   "ObjectId('696e257a5a407e0e8ddaf063')",
+     "ObjectId('696e257a5a407e0e8ddaf062')"
+  ]}
+  ]);
+
+  db.company.insertMany([
+  {
+    name:"Amozon",date:ISODate("2020-10-28"),attended_person:[
+    "ObjectId('696e24b55a407e0e8ddaf060')",
+    "ObjectId('696e24b55a407e0e8ddaf061')",
+    "ObjectId('696e257a5a407e0e8ddaf063')",
+      "ObjectId('696e257a5a407e0e8ddaf062')" ]
+  },
+   {name:"Flipkart",date:ISODate("2020-10-31"),attended_person:[
+    "ObjectId('696e24b55a407e0e8ddaf060')",
+    "ObjectId('696e24b55a407e0e8ddaf061')",
+   "ObjectId('696e257a5a407e0e8ddaf063')",
+     "ObjectId('696e257a5a407e0e8ddaf062')"
+  ]}
+  ]);
+
+  output:
+  {
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6971d4894b8a41d7dd40d0c1'),
+    '1': ObjectId('6971d4894b8a41d7dd40d0c2')
+  }
+}
+
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6971d4894b8a41d7dd40d0c1'),
+    '1': ObjectId('6971d4894b8a41d7dd40d0c2')
+  }
+}
+----------------------------------------------------------------------------------------
+6.codekata collection:
+query:
+db.codekata.insertMany([
+  {date:ISODate("2020-10-20"),user_id:ObjectId('696e24b55a407e0e8ddaf060'),solved:50},
+  {date:ISODate("2020-10-29"),user_id:ObjectId('696e24b55a407e0e8ddaf061'),solved:38},
+   {date:ISODate("2020-10-23"),user_id:ObjectId('696e257a5a407e0e8ddaf062'),solved:70},
+  {date:ISODate("2020-10-21"),user_id:ObjectId('696e257a5a407e0e8ddaf063'),solved:65}
+]);
+
+db.codekata.insertMany([
+  {date:ISODate("2020-10-22"),user_id:ObjectId('696e24b55a407e0e8ddaf060'),solved:150},
+  {date:ISODate("2020-10-30"),user_id:ObjectId('696e24b55a407e0e8ddaf061'),solved:98},
+   {date:ISODate("2020-10-28"),user_id:ObjectId('696e257a5a407e0e8ddaf062'),solved:120},
+  {date:ISODate("2020-10-26"),user_id:ObjectId('696e257a5a407e0e8ddaf063'),solved:99}
+]);
+
+output:
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6971dbb84b8a41d7dd40d0c3'),
+    '1': ObjectId('6971dbb84b8a41d7dd40d0c4'),
+    '2': ObjectId('6971dbb84b8a41d7dd40d0c5'),
+    '3': ObjectId('6971dbb84b8a41d7dd40d0c6')
+  }
+}
+
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6971dc074b8a41d7dd40d0c7'),
+    '1': ObjectId('6971dc074b8a41d7dd40d0c8'),
+    '2': ObjectId('6971dc074b8a41d7dd40d0c9'),
+    '3': ObjectId('6971dc074b8a41d7dd40d0ca')
+  }
+}
+------------------------------------------------------------------------------------------
+7.task:
+query:
+db.tasks.insertMany([
+  {topic_id:ObjectId('6971c2644b8a41d7dd40d0a5'),task:"javascript methods task",duedate:ISODate("2020-10-18")},
+ {topic_id:ObjectId('6971c2644b8a41d7dd40d0a6'),task:"DOM task",duedate:ISODate("2020-10-20")},
+  {topic_id:ObjectId('6971c2644b8a41d7dd40d0a9'),task:"React arraymethods task",duedate:ISODate("2020-10-23")},
+   {topic_id:ObjectId('6971c2644b8a41d7dd40d0ac'),task:"React HTTP Method task",duedate:ISODate("2020-10-25")},
+   {topic_id: ObjectId('6971c2644b8a41d7dd40d0ad'),task:"React full project",duedate:ISODate("2020-10-27")},
+  {topic_id: ObjectId('6971c2644b8a41d7dd40d0af'),task:"mongodb task",duedate:ISODate("2020-10-29")},
+   {topic_id:ObjectId('6971c2644b8a41d7dd40d0b4'),task:"Nodejs task",duedate:ISODate("2020-10-31")}
+]);
+
+output:
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6971cc9d4b8a41d7dd40d0b8'),
+    '1': ObjectId('6971cc9d4b8a41d7dd40d0b9'),
+    '2': ObjectId('6971cc9d4b8a41d7dd40d0ba'),
+    '3': ObjectId('6971cc9d4b8a41d7dd40d0bb'),
+    '4': ObjectId('6971cc9d4b8a41d7dd40d0bc'),
+    '5': ObjectId('6971cc9d4b8a41d7dd40d0bd'),
+    '6': ObjectId('6971cc9d4b8a41d7dd40d0be')
+  }
+}
+
+
+submitted_by field is missed ,so i updated here
+query:
+db.tasks.bulkWrite([
+  {
+    updateOne : {
+      filter :{_id:ObjectId('6971cc9d4b8a41d7dd40d0b8')},
+      update :{$set :{submitted_by:[ObjectId('696e24b55a407e0e8ddaf060'),
+                                  ObjectId('696e24b55a407e0e8ddaf061'),
+                                   ObjectId('696e257a5a407e0e8ddaf062'),
+                                   ObjectId('696e257a5a407e0e8ddaf063')]}}
+    }
+  },
+    {
+    updateOne : {
+      filter :{_id:ObjectId('6971cc9d4b8a41d7dd40d0b9')},
+      update :{$set :{submitted_by:[ObjectId('696e24b55a407e0e8ddaf060'),
+                                  ObjectId('696e24b55a407e0e8ddaf061'),
+                                   ObjectId('696e257a5a407e0e8ddaf062'),
+                                   ObjectId('696e257a5a407e0e8ddaf063')]}}
+    }
+  }
+  
+])
+
+output:
+{
+  acknowledged: true,
+  insertedCount: 0,
+  insertedIds: {},
+  matchedCount: 2,
+  modifiedCount: 2,
+  deletedCount: 0,
+  upsertedCount: 0,
+  upsertedIds: {}
+}
+------------------------------------------------------------------------------------------------------------------------
